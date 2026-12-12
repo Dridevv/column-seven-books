@@ -1,0 +1,14 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/devcontainers/javascript-node:22-bookworm # same image as Codespaces
+    steps:
+      - uses: actions/checkout@v4
+      - run: rm -f /etc/apt/sources.list.d/yarn* && apt-get update && apt-get install -y gnucobol3
+      - run: npm test
