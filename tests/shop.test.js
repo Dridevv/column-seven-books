@@ -77,6 +77,16 @@ test("READ10 below its minimum gives a notice and no discount", async () => {
   assert.equal(reply.notices[0].code, "PROMO-MINIMUM");
 });
 
+test("STUDENT5 discounts qualifying carts and notices below its minimum", async () => {
+  const qualifying = await quote([{ id: "B002", quantity: 3 }], { promo: "STUDENT5" });
+  assert.equal(qualifying.totals.promoDiscount, "5.00");
+  assert.equal(qualifying.totals.total, "36.85");
+
+  const belowMinimum = await quote([{ id: "B002", quantity: 1 }], { promo: "STUDENT5" });
+  assert.equal(belowMinimum.totals.promoDiscount, "0.00");
+  assert.equal(belowMinimum.notices[0].code, "PROMO-MINIMUM");
+});
+
 test("shipping: free over the threshold, FREESHIP covers standard only", async () => {
   assert.equal((await quote([{ id: "B003", quantity: 4 }])).totals.shipping, "4.99");
   assert.equal((await quote([{ id: "B010", quantity: 4 }])).totals.shipping, "0.00");

@@ -77,6 +77,8 @@
        78  BULK-PERCENT                VALUE 10.
        78  PROMO-PERCENT               VALUE 10.
        78  PROMO-MINIMUM               VALUE 50.00.
+       78  STUDENT-DISCOUNT            VALUE 5.00.
+       78  STUDENT-MINIMUM             VALUE 30.00.
        78  STANDARD-FEE                VALUE 4.99.
        78  EXPRESS-FEE                 VALUE 12.99.
        78  FREE-SHIPPING-FROM          VALUE 60.00.
@@ -95,6 +97,7 @@
                88  PROMO-NONE          VALUE SPACES.
                88  PROMO-READ10        VALUE "READ10".
                88  PROMO-FREESHIP      VALUE "FREESHIP".
+               88  PROMO-STUDENT5      VALUE "STUDENT5".
            05  WS-SHIPPING             PIC X(8).
                88  SHIP-STANDARD       VALUE "STANDARD".
                88  SHIP-EXPRESS        VALUE "EXPRESS".
@@ -290,7 +293,7 @@
                PERFORM ADD-ERROR
            END-IF
            IF NOT PROMO-NONE AND NOT PROMO-READ10
-                   AND NOT PROMO-FREESHIP
+                   AND NOT PROMO-FREESHIP AND NOT PROMO-STUDENT5
                MOVE "BAD-PROMO" TO WS-CODE
                MOVE "That promo code is not valid." TO WS-TEXT
                PERFORM ADD-ERROR
@@ -413,6 +416,21 @@
                    MOVE "PROMO-MINIMUM" TO WS-CODE
                    MOVE SPACES TO WS-SUBJECT WS-TEXT
                    STRING "READ10 applies once your books reach $"
+                       FUNCTION TRIM(WS-MONEY-1) "."
+                       DELIMITED BY SIZE INTO WS-TEXT
+                   PERFORM ADD-MESSAGE
+               END-IF
+           END-IF
+           IF PROMO-STUDENT5
+               IF WS-MERCHANDISE >= STUDENT-MINIMUM
+                   MOVE STUDENT-DISCOUNT TO WS-PROMO-DISCOUNT
+                   SUBTRACT WS-PROMO-DISCOUNT FROM WS-MERCHANDISE
+               ELSE
+                   MOVE STUDENT-MINIMUM TO WS-MONEY-1
+                   MOVE "NOTICE" TO WS-KIND
+                   MOVE "PROMO-MINIMUM" TO WS-CODE
+                   MOVE SPACES TO WS-SUBJECT WS-TEXT
+                   STRING "STUDENT5 applies once your books reach $"
                        FUNCTION TRIM(WS-MONEY-1) "."
                        DELIMITED BY SIZE INTO WS-TEXT
                    PERFORM ADD-MESSAGE

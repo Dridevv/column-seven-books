@@ -32,6 +32,16 @@ Open these side by side and follow the order down:
 | Tax | 8% of 92.19, rounded | 7.38 |
 | **Total** | | **99.57** |
 
+3 × B002 with `STUDENT5`:
+
+| Step | Calculation | Amount |
+| --- | --- | --- |
+| Subtotal | 3 × 11.50 | 34.50 |
+| Promo | 34.50 is at least 30, so subtract 5.00 | −5.00 |
+| Shipping | 29.50 is below 60 | 4.99 |
+| Tax | 8% of 29.50, rounded | 2.36 |
+| **Total** | | **36.85** |
+
 ## Questions you may be asked
 
 **How can you prove COBOL does the work?**

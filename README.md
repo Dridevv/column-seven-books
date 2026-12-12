@@ -59,6 +59,7 @@ To see it happen, add a book and open **See the COBOL records** under the order.
 - Quantities must be whole numbers from 1 to 20 per title, and no more than the stock.
 - 5 or more copies of one title: 10% off that title.
 - `READ10`: 10% off the books once they reach $50 after bulk discounts.
+- `STUDENT5`: $5 off the books once they reach $30 after bulk discounts.
 - `FREESHIP`: free standard shipping.
 - Standard shipping is $4.99, or free when the books come to $60 or more after discounts. Express is $12.99.
 - Tax is 8% of the books after discounts. Shipping is not taxed.
