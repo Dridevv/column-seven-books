@@ -1,0 +1,15 @@
+{
+  "name": "column-seven-books",
+  "version": "1.0.0",
+  "description": "An online bookstore whose pricing, stock and order rules run in COBOL.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "start": "npm run build && node api/server.js",
+    "dev": "npm run build && node --watch api/server.js",
+    "test": "npm run build && node --test tests/*.test.js",
+    "reset": "node scripts/reset.js"
+  }
+}

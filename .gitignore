@@ -1,0 +1,8 @@
+bin/
+node_modules/
+.DS_Store
+.env
+
+# Live shop state, created from data/books.seed.dat on first start
+data/books.dat
+data/orders.dat

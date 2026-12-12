@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Column Seven Books</title>
+  <meta name="description" content="Classic novels, priced by a COBOL order engine.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">7</span>Column Seven Books</a>
+    <label class="search">
+      <span class="sr-only">Search by title or author</span>
+      <input id="search" type="search" placeholder="Search by title or author" autocomplete="off">
+    </label>
+  </header>
+
+  <div class="shop">
+    <main>
+      <div class="intro">
+        <h1>Classic novels, priced by COBOL</h1>
+        <p id="offer">&nbsp;</p>
+      </div>
+      <div class="controls">
+        <div id="genres" class="genres" role="group" aria-label="Filter by genre"></div>
+        <label class="sort">Sort
+          <select id="sort">
+            <option value="shelf">Shelf order</option>
+            <option value="title">Title</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+          </select>
+        </label>
+      </div>
+      <ul id="books" class="books" aria-label="Books"></ul>
+      <p id="shelf-message" class="shelf-message" role="status">Loading the shelves…</p>
+    </main>
+
+    <aside id="order" class="order" aria-labelledby="order-heading">
+      <form id="order-form" class="paper" novalidate>
+        <h2 id="order-heading">Your order</h2>
+        <p id="empty" class="empty">Nothing here yet. Add a book to see COBOL price it.</p>
+
+        <div id="filled" hidden>
+          <ul id="lines" class="lines"></ul>
+
+          <fieldset class="shipping">
+            <legend>Shipping</legend>
+            <label><input type="radio" name="shipping" value="STANDARD" checked> Standard <span id="standard-fee"></span></label>
+            <label><input type="radio" name="shipping" value="EXPRESS"> Express <span id="express-fee"></span></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="promo">Promo code</label>
+            <div class="promo-row">
+              <input id="promo" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="promo-message">
+              <button id="apply" type="button" class="quiet">Apply</button>
+            </div>
+            <p id="promo-message" class="message" role="status"></p>
+          </div>
+
+          <dl id="totals" class="totals" aria-live="polite"></dl>
+          <p id="order-message" class="message error" role="alert"></p>
+
+          <div class="field">
+            <label for="customer">Name for the order</label>
+            <input id="customer" maxlength="30" autocomplete="name" aria-describedby="customer-message">
+            <p id="customer-message" class="message error" role="alert"></p>
+          </div>
+
+          <button id="place" class="primary" type="submit">Place order</button>
+
+          <details class="trace">
+            <summary>See the COBOL records</summary>
+            <h3>Sent to BOOKSHOP</h3>
+            <pre id="trace-request" tabindex="0"></pre>
+            <h3>Returned by BOOKSHOP</h3>
+            <pre id="trace-response" tabindex="0"></pre>
+          </details>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <a id="order-bar" class="order-bar" href="#order" hidden></a>
+
+  <dialog id="receipt" class="receipt" aria-labelledby="receipt-heading">
+    <div class="paper">
+      <h2 id="receipt-heading"></h2>
+      <p id="receipt-details"></p>
+      <ul id="receipt-lines" class="lines"></ul>
+      <dl id="receipt-totals" class="totals"></dl>
+      <form method="dialog"><button class="primary">Keep browsing</button></form>
+    </div>
+  </dialog>
+</body>
+</html>
